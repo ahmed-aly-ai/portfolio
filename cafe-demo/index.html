@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كافيه الواحة | منيو وطلب أونلاين (نموذج تدريبي)</title>
+<meta name="description" content="نموذج تدريبي لموقع كافيه: منيو بالأسعار وطلب أوردر على واتساب. مش تابع لكافيه حقيقي.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-strip" role="note">
+  نموذج تدريبي للعرض فقط — الاسم والأسعار ورقم الواتساب كلهم وهميين.
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/>
+          <path d="M17 10h2.2a2.3 2.3 0 0 1 0 4.6H17"/>
+          <path d="M7 3.5c0 .8.8 1 .8 1.8M11 3c0 .9.8 1.1.8 1.9M15 3.4c0 .8.8 1 .8 1.8"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>كافيه الواحة</strong>
+        <small>قهوة على النار وفطار بلدي</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="روابط الصفحة">
+      <a href="#menu">المنيو</a>
+      <a href="#order">اطلب</a>
+      <a href="#find-us">مكاننا</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">مفتوح كل يوم · 8 الصبح لـ 12 بالليل</p>
+        <h1>قهوة تتشرب على مهل</h1>
+        <p class="lede">
+          بنحمّص البن عندنا كل أسبوع، والفطار بلدي على أصوله. اختار من المنيو،
+          وابعت طلبك على واتساب أو استلمه من الفرع.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">شوف المنيو</a>
+          <a class="btn btn-ghost" href="#order">اطلب أوردر</a>
+        </div>
+        <ul class="hero-facts">
+          <li>توصيل لحد 5 كم</li>
+          <li>الطلب بياخد 15–25 دقيقة</li>
+          <li>دفع كاش في الفرع</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="steam"><span></span><span></span><span></span></div>
+        <div class="cup">
+          <div class="cup-handle"></div>
+          <div class="cup-liquid"></div>
+        </div>
+        <div class="cup-saucer"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>المنيو</h2>
+        <p>الأسعار بالجنيه المصري، والضريبة مش محسوبة (نموذج).</p>
+      </div>
+
+      <div class="chips" role="tablist" aria-label="أقسام المنيو">
+        <button class="chip is-active" type="button" role="tab" aria-selected="true" data-filter="all">الكل</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-filter="hot">قهوة ساخنة</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-filter="cold">مشروبات باردة</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-filter="food">فطار وساندوتشات</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-filter="sweet">حلويات</button>
+      </div>
+
+      <div class="menu-group" data-group="hot">
+        <h3>قهوة ساخنة</h3>
+        <ul class="items">
+          <li class="item" data-name="إسبريسو سينجل" data-price="35">
+            <div class="item-main"><h4>إسبريسو سينجل</h4><p>شوت واحد، تحميصة غامقة</p></div>
+            <div class="item-side"><span class="price">35 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="إسبريسو دوبل" data-price="45">
+            <div class="item-main"><h4>إسبريسو دوبل</h4><p>شوتين، كريما طبيعية على الوش</p></div>
+            <div class="item-side"><span class="price">45 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="أمريكانو" data-price="45">
+            <div class="item-main"><h4>أمريكانو</h4><p>إسبريسو مع مياه سخنة</p></div>
+            <div class="item-side"><span class="price">45 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="كابتشينو" data-price="60">
+            <div class="item-main"><h4>كابتشينو</h4><p>إسبريسو ورغوة لبن مخملية</p></div>
+            <div class="item-side"><span class="price">60 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="لاتيه" data-price="65">
+            <div class="item-main"><h4>لاتيه</h4><p>لبن أكتر من الكابتشينو</p></div>
+            <div class="item-side"><span class="price">65 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="قهوة تركي" data-price="40">
+            <div class="item-main"><h4>قهوة تركي</h4><p>على الرمل، سادة أو سكر خفيف</p></div>
+            <div class="item-side"><span class="price">40 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="شاي بالنعناع" data-price="30">
+            <div class="item-main"><h4>شاي بالنعناع</h4><p>شاي كشري طازة ونعناع بلدي</p></div>
+            <div class="item-side"><span class="price">30 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="سحلب" data-price="65">
+            <div class="item-main"><h4>سحلب</h4><p>بالقشطة والمكسرات</p></div>
+            <div class="item-side"><span class="price">65 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu-group" data-group="cold">
+        <h3>مشروبات باردة</h3>
+        <ul class="items">
+          <li class="item" data-name="آيس أمريكانو" data-price="55">
+            <div class="item-main"><h4>آيس أمريكانو</h4><p>على تلج، من غير سكر</p></div>
+            <div class="item-side"><span class="price">55 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="آيس لاتيه" data-price="70">
+            <div class="item-main"><h4>آيس لاتيه</h4><p>لبن بارد وإسبريسو</p></div>
+            <div class="item-side"><span class="price">70 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="فرابتشينو كراميل" data-price="85">
+            <div class="item-main"><h4>فرابتشينو كراميل</h4><p>مخفوق بالتلج وصوص كراميل</p></div>
+            <div class="item-side"><span class="price">85 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="موهيتو نعناع" data-price="65">
+            <div class="item-main"><h4>موهيتو نعناع</h4><p>ليمون ونعناع وصودا</p></div>
+            <div class="item-side"><span class="price">65 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="ليمون بالنعناع" data-price="55">
+            <div class="item-main"><h4>ليمون بالنعناع</h4><p>معصور في الطلب</p></div>
+            <div class="item-side"><span class="price">55 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="ميلك شيك شوكولاتة" data-price="75">
+            <div class="item-main"><h4>ميلك شيك شوكولاتة</h4><p>لبن وآيس كريم</p></div>
+            <div class="item-side"><span class="price">75 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu-group" data-group="food">
+        <h3>فطار وساندوتشات</h3>
+        <ul class="items">
+          <li class="item" data-name="فول بالزيت الحار" data-price="45">
+            <div class="item-main"><h4>فول بالزيت الحار</h4><p>مع عيش بلدي وطماطم</p></div>
+            <div class="item-side"><span class="price">45 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="طعمية 4 قطع" data-price="30">
+            <div class="item-main"><h4>طعمية (4 قطع)</h4><p>مقرمشة، مع طحينة</p></div>
+            <div class="item-side"><span class="price">30 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="شكشوكة" data-price="70">
+            <div class="item-main"><h4>شكشوكة</h4><p>بيض في صوص طماطم وفلفل</p></div>
+            <div class="item-side"><span class="price">70 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="ساندوتش حلوم مشوي" data-price="75">
+            <div class="item-main"><h4>ساندوتش حلوم مشوي</h4><p>جبنة حلوم وخضار في خبز صاج</p></div>
+            <div class="item-side"><span class="price">75 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="توست أفوكادو" data-price="85">
+            <div class="item-main"><h4>توست أفوكادو</h4><p>أفوكادو وبيض مسلوق</p></div>
+            <div class="item-side"><span class="price">85 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="كرواسان جبنة" data-price="55">
+            <div class="item-main"><h4>كرواسان جبنة</h4><p>بجبنة رومي أو شيدر</p></div>
+            <div class="item-side"><span class="price">55 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu-group" data-group="sweet">
+        <h3>حلويات</h3>
+        <ul class="items">
+          <li class="item" data-name="كيك شوكولاتة" data-price="60">
+            <div class="item-main"><h4>كيك شوكولاتة</h4><p>قطعة، بالصوص الغامق</p></div>
+            <div class="item-side"><span class="price">60 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="تشيز كيك لوتس" data-price="75">
+            <div class="item-main"><h4>تشيز كيك لوتس</h4><p>بالكراميل المملح</p></div>
+            <div class="item-side"><span class="price">75 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="براوني" data-price="55">
+            <div class="item-main"><h4>براوني</h4><p>ساخن، مع آيس كريم اختياري</p></div>
+            <div class="item-side"><span class="price">55 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="كرواسان بالزبدة" data-price="45">
+            <div class="item-main"><h4>كرواسان بالزبدة</h4><p>بيتخبز كل يوم الصبح</p></div>
+            <div class="item-side"><span class="price">45 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+          <li class="item" data-name="بسبوسة" data-price="40">
+            <div class="item-main"><h4>بسبوسة</h4><p>بالسمن البلدي</p></div>
+            <div class="item-side"><span class="price">40 <span class="cur">ج.م</span></span><button class="add-btn" type="button" data-add>أضف</button></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="order">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>اطلب أوردر</h2>
+        <p>املأ البيانات، وهنعرضلك ملخص الطلب على الشاشة. أو ابعت نفس الطلب على واتساب.</p>
+      </div>
+
+      <div class="order-grid">
+        <form id="order-form" class="order-form" novalidate>
+          <div class="field">
+            <label for="name">الاسم</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">رقم الموبايل</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+          </div>
+
+          <div class="field field-wide">
+            <label for="mode">طريقة الاستلام</label>
+            <select id="mode" name="mode">
+              <option value="استلام من الفرع">استلام من الفرع</option>
+              <option value="توصيل">توصيل (لحد 5 كم)</option>
+            </select>
+          </div>
+
+          <div class="field field-wide">
+            <label for="items">الطلب</label>
+            <textarea id="items" name="items" rows="4" required placeholder="اختار من المنيو فوق، أو اكتب الأصناف بنفسك."></textarea>
+            <p class="field-hint" id="items-hint">مفيش أصناف متختارة لسه.</p>
+          </div>
+
+          <div class="field field-wide">
+            <label for="notes">ملاحظات (اختياري)</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="سكر زيادة، بدون لبن، تغليف هدية..."></textarea>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button class="btn btn-primary btn-block" type="submit">أكّد الطلب</button>
+            <p class="form-hint">الطلب ده بيظهر على الشاشة بس. مفيش سيرفر ومفيش دفع ومفيش رسالة بتوصل لحد.</p>
+          </div>
+        </form>
+
+        <aside class="wa-box">
+          <h3>أو على واتساب</h3>
+          <p>زرار واحد يفتح واتساب برسالة فيها أصنافك والإجمالي، لو الأصناف متختارة.</p>
+          <a class="btn btn-wa btn-block" id="wa-link" href="https://wa.me/201000000000" target="_blank" rel="noopener">ابعت على واتساب</a>
+          <p class="wa-note">الرقم 201000000000 تجريبي ومش رقم كافيه حقيقي.</p>
+          <div class="confirm" id="confirm" hidden aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="find-us">
+    <div class="wrap find-grid">
+      <div>
+        <h2>مكاننا</h2>
+        <p class="lede-small">
+          العنوان هنا وهمي، ومكتوب كمثال بس: 14 شارع سعد زغلول، محطة الرمل، الإسكندرية.
+        </p>
+        <ul class="facts-list">
+          <li><span>المواعيد</span><strong>كل يوم، 8 الصبح – 12 بالليل</strong></li>
+          <li><span>التوصيل</span><strong>لحد 5 كم من الفرع</strong></li>
+          <li><span>الدفع</span><strong>كاش في الفرع</strong></li>
+        </ul>
+      </div>
+      <div class="map-card" aria-hidden="true">
+        <div class="map-grid"></div>
+        <span class="map-pin"></span>
+        <span class="map-label">الفرع</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>كافيه الواحة</strong> — نموذج تدريبي (sample) لموقع كافيه بمنيو وطلب.</p>
+    <p>الاسم والأسعار والعنوان ورقم الواتساب كلهم أمثلة، والموقع مش تابع لكافيه حقيقي ولا لعميل.</p>
+  </div>
+</footer>
+
+<div class="cart-bar" id="cart-bar" hidden>
+  <div class="cart-info">
+    <strong id="cart-count">0 أصناف</strong>
+    <span id="cart-total">0 ج.م</span>
+  </div>
+  <button class="btn btn-primary" type="button" id="cart-go">كمّل الطلب</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

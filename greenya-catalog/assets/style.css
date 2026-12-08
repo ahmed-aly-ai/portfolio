@@ -112,7 +112,7 @@ a { color: inherit; }
 .chip b { color: #fff; font-weight: 700; }
 
 /* ---------- sections ---------- */
-section { padding: 58px 0; scroll-margin-top: 78px; }
+section { padding: 58px 0; scroll-margin-top: 67px; }
 section.alt { background: var(--paper); border-block: 1px solid var(--line); }
 .sec-head { margin-bottom: 26px; max-width: 70ch; }
 .sec-head h2 { font-size: clamp(21px, 2.6vw, 28px); margin: 0 0 8px; letter-spacing: -.01em; }

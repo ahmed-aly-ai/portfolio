@@ -55,10 +55,10 @@
   /* ---------- hero chips ---------- */
   function renderChips() {
     var el = document.getElementById("chips");
-    var certs = D.certs.map(function (c) { return c.code; }).join(" · ");
+    var certs = (D.certs || []).map(function (c) { return c.code; }).join(" · ");
     el.innerHTML =
       '<span class="chip"><b>3</b> ' + esc(v(D.company.farms).replace(/^[^:]*:\s*/, "")) + "</span>" +
-      '<span class="chip"><b>' + esc(certs) + "</b></span>" +
+      (certs ? '<span class="chip"><b>' + esc(certs) + "</b></span>" : "") +
       '<span class="chip">' + esc(v(D.company.markets)) + "</span>";
   }
 
@@ -88,7 +88,13 @@
 
   /* ---------- certifications ---------- */
   function renderCerts() {
-    document.getElementById("certs-grid").innerHTML = D.certs.map(function (c) {
+    var grid = document.getElementById("certs-grid");
+    var certs = D.certs || [];
+    if (!certs.length) {
+      grid.innerHTML = '<div class="cert-empty">' + esc(t("certsEmpty")) + "</div>";
+      return;
+    }
+    grid.innerHTML = certs.map(function (c) {
       return '<article class="cert"><span class="code">' + esc(c.code) + "</span>" +
         "<h3>" + esc(v(c.title)) + "</h3>" +
         "<p>" + esc(v(c.note)) + "</p></article>";

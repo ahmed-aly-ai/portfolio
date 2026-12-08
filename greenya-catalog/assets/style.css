@@ -176,6 +176,7 @@ section.alt .cal .prod { background: var(--paper); }
 .cert .code { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--green); background: var(--green-soft); border-radius: 6px; padding: 3px 9px; margin-bottom: 10px; }
 .cert h3 { margin: 0 0 6px; font-size: 16px; }
 .cert p { margin: 0; font-size: 14px; color: var(--muted); }
+.cert-empty { grid-column: 1 / -1; border: 2px dashed var(--line); border-radius: var(--radius); padding: 26px 20px; text-align: center; color: var(--muted); font-size: 14.5px; background: #fcfbf6; }
 
 /* ---------- rfq ---------- */
 .rfq-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: start; }

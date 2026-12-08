@@ -33,33 +33,12 @@ window.GREENYA = {
     }
   },
 
-  /* الشهادات — الحاجات اللي المستورد بيسأل عليها الأول */
-  certs: [
-    {
-      code: "Global G.A.P",
-      title: { en: "Good Agricultural Practice", ar: "الممارسات الزراعية الجيدة" },
-      note: {
-        en: "Farm-level certification on food safety, worker welfare and environmental practice.",
-        ar: "اعتماد على مستوى المزرعة في سلامة الغذاء ورعاية العاملين والممارسات البيئية."
-      }
-    },
-    {
-      code: "SEDEX",
-      title: { en: "Supplier Ethical Data Exchange", ar: "تبادل بيانات الموردين الأخلاقية" },
-      note: {
-        en: "Social and ethical audit of the supply chain, requested by most European retailers.",
-        ar: "مراجعة اجتماعية وأخلاقية لسلسلة التوريد، بتطلبها معظم سلاسل التجزئة الأوروبية."
-      }
-    },
-    {
-      code: "ISO 9001",
-      title: { en: "Quality management", ar: "إدارة الجودة" },
-      note: {
-        en: "Documented quality management system across growing, packing and shipping.",
-        ar: "نظام إدارة جودة موثّق بيغطي الزراعة والتعبئة والشحن."
-      }
-    }
-  ],
+  /* الشهادات — فاضية بالقصد.
+     مفيش اسم شهادة ولا رقم بيتكتب هنا غير لما المحطة تبعت صورة الشهادة بنفسها.
+     لما تبعت: ضيف عنصر بالشكل ده لكل شهادة عندهم:
+     { code: "الاسم زي ما هو مكتوب على الشهادة", title: {en,ar}, note: {en,ar} }
+     وبعد كده اعمل سطر للـ PDF في assets/certs. */
+  certs: [],
 
   /* الأصناف. القيم اللي تحت كلها منقولة من موقع الشركة نفسه.
      أي صنف تاني بيصدّروه: انسخ بلوك وكمّل بياناته. */
@@ -178,10 +157,14 @@ window.GREENYA = {
     seasonLabel: { en: "Season", ar: "الموسم" },
     rfqBtn: { en: "Request a quote", ar: "طلب عرض سعر" },
 
-    certsTitle: { en: "Certifications", ar: "الشهادات والاعتمادات" },
+    certsTitle: { en: "Certifications", ar: "الشهادات" },
     certsSub: {
-      en: "Certificates and audit reports are sent to buyers with the offer.",
-      ar: "الشهادات وتقارير المراجعة بتتبعت للمشتري مع العرض."
+      en: "Nothing is claimed here. The space stays empty until the station sends its own certificates.",
+      ar: "مفيش أي شهادة مكتوبة هنا. المساحة دي متسيبة فاضية لحد ما المحطة تبعت شهاداتها بنفسها."
+    },
+    certsEmpty: {
+      en: "No certificate is listed here. This space stays empty until the station sends its own certificates.",
+      ar: "مفيش شهادة مكتوبة هنا. المساحة دي بتفضل فاضية لحد ما المحطة تبعت صور شهاداتها بنفسها."
     },
 
     rfqTitle: { en: "Request a quote", ar: "طلب عرض سعر" },

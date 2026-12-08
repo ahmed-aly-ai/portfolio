@@ -154,10 +154,12 @@
     return { gross: gross, imp: imp, cut: cut, net: net, price: price, total: total };
   }
 
+  var MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function stamp(){
-    var d = new Date();
-    return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2) +
-           ' ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+    var d = new Date(), h = d.getHours(), suf = h < 12 ? 'ص' : 'م', h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear() +
+           ' — ' + h12 + ':' + ('0'+d.getMinutes()).slice(-2) + ' ' + suf;
   }
   function no(){
     var d = new Date();

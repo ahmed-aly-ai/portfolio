@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الموافي — أوردر فسيخ ورنجة</title>
+<meta name="description" content="صفحة أوردر الموافي للفسيخ والرنجة — اختار الأصناف، اكتب بياناتك، وابعت الأوردر على واتساب المحل.">
+<style>
+  :root{
+    --ink:#1e1b18;
+    --muted:#6f6459;
+    --brand:#0d4f4a;
+    --accent:#b3400f;
+    --line:#ddd3c8;
+    --bg:#f6f2ec;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, -apple-system, sans-serif;
+    font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;
+    padding-bottom:88px;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 12px}
+
+  header{
+    background:var(--brand);color:#fff;padding:16px 0;
+  }
+  header .wrap{display:flex;align-items:center;gap:10px}
+  header .mark{
+    width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.16);
+    display:grid;place-items:center;font-weight:800;font-size:1.1rem;flex:0 0 auto;
+  }
+  header h1{margin:0;font-size:1.25rem;font-weight:800}
+  header p{margin:0;font-size:.85rem;color:#cfe3de}
+
+  h2{
+    font-size:1rem;margin:22px 0 8px;
+    padding-bottom:6px;border-bottom:1px solid var(--line);
+  }
+  .note{color:var(--muted);font-size:.83rem;margin:0 0 10px}
+
+  /* الأصناف */
+  .menu{display:grid;gap:8px}
+  .item{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;
+    display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;
+  }
+  .item .name{font-weight:700;font-size:.95rem}
+  .item .name .unit{
+    display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);
+    background:#f1ece5;border-radius:4px;padding:0 6px;margin-inline-start:6px;
+    vertical-align:2px;
+  }
+  .item .price{
+    font-weight:800;color:var(--brand);white-space:nowrap;
+    font-variant-numeric:tabular-nums;font-size:.95rem;
+  }
+  .item .price small{font-weight:600;font-size:.72rem;color:var(--muted)}
+  .item .stepper{display:flex;align-items:center;gap:6px;margin-top:6px}
+  .qty-btn{
+    width:34px;height:34px;border-radius:8px;border:1px solid var(--line);
+    background:#f8f5f1;color:var(--brand);font-size:1.1rem;font-weight:800;
+    line-height:1;cursor:pointer;font-family:inherit;
+    display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
+  }
+  .qty-btn:disabled{opacity:.35;cursor:default}
+  .qty-val{
+    min-width:36px;text-align:center;font-weight:800;font-size:.95rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .line-total{
+    margin-top:6px;font-size:.83rem;color:var(--accent);font-weight:700;
+    text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .item.has-qty{border-color:var(--brand)}
+
+  /* الفورم */
+  .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .field{margin-bottom:12px}
+  .field:last-child{margin-bottom:0}
+  label{display:block;font-size:.86rem;font-weight:700;margin-bottom:5px}
+  label .req{color:var(--accent)}
+  input[type=text],input[type=tel],textarea{
+    width:100%;font-family:inherit;font-size:1rem;padding:10px 11px;
+    border:1px solid var(--line);border-radius:8px;background:#fbf8f4;color:var(--ink);
+  }
+  textarea{min-height:64px;resize:vertical}
+  input:focus,textarea:focus{
+    outline:none;border-color:var(--brand);background:#fff;
+  }
+  .err{color:#b91c1c;font-size:.85rem;font-weight:700;margin-top:8px;display:none}
+  .err.show{display:block}
+
+  /* المعاينة */
+  .preview{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-top:12px;
+  }
+  .preview .p-head{font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .preview pre{
+    margin:0;white-space:pre-wrap;word-break:break-word;
+    font-family:inherit;font-size:.86rem;line-height:1.7;color:var(--ink);
+  }
+
+  /* زرار الواتساب */
+  button.send{
+    width:100%;margin-top:12px;border:0;border-radius:10px;padding:14px;
+    font-family:inherit;font-size:1rem;font-weight:800;color:#fff;
+    background:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  button.send:disabled{background:#c9bdb2;cursor:default}
+  .send-note{font-size:.8rem;color:var(--muted);margin:8px 0 0;text-align:center}
+
+  /* بيانات المحل */
+  .shop{display:grid;gap:8px;margin-top:10px}
+  .row{
+    display:flex;gap:10px;align-items:flex-start;background:#fff;
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    text-decoration:none;color:var(--ink);
+  }
+  .row .t{display:block;font-size:.78rem;color:var(--muted)}
+  .row .v{display:block;font-weight:700;font-size:.92rem}
+  .row .v.num{direction:ltr;text-align:right;unicode-bidi:plaintext}
+
+  footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px 12px 8px}
+
+  /* شريط الإجمالي */
+  .bar{
+    position:fixed;inset-inline:0;bottom:0;background:#fff;
+    border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    z-index:20;
+  }
+  .bar .inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .bar .sum{font-size:.78rem;color:var(--muted);display:block}
+  .bar .total{
+    font-weight:800;font-size:1.05rem;color:var(--brand);
+    font-variant-numeric:tabular-nums;display:block;
+  }
+  .bar button{
+    margin-inline-start:auto;border:0;border-radius:8px;padding:11px 14px;
+    font-family:inherit;font-weight:800;font-size:.9rem;
+    background:var(--brand);color:#fff;cursor:pointer;white-space:nowrap;
+  }
+  .bar button:disabled{background:#cfc7bf;cursor:default}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="mark">م</div>
+    <div>
+      <h1>الموافي</h1>
+      <p>فسيخ ورنجة — المنصورة</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2>الأصناف والأسعار</h2>
+  <p class="note">الأسعار بالجنيه المصري، للوحدة المكتوبة تحت كل صنف.</p>
+  <div class="menu" id="menu"></div>
+
+  <h2>بيانات الأوردر</h2>
+  <div class="box">
+    <div class="field">
+      <label for="fName">الاسم <span class="req">*</span></label>
+      <input type="text" id="fName" autocomplete="name" placeholder="اسمك">
+    </div>
+    <div class="field">
+      <label for="fPhone">الموبايل <span class="req">*</span></label>
+      <input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
+    </div>
+    <div class="field">
+      <label for="fAddr">العنوان <span class="req">*</span></label>
+      <textarea id="fAddr" placeholder="الشارع والعلامة المميزة — أو اكتب: استلام من الفرع"></textarea>
+    </div>
+    <div class="field">
+      <label for="fNote">ملاحظات (اختياري)</label>
+      <textarea id="fNote" placeholder="مثلاً: عايز الفسيخ مقطع"></textarea>
+    </div>
+    <div class="err" id="errBox"></div>
+  </div>
+
+  <div class="preview">
+    <div class="p-head">الرسالة اللي هتتبعت على واتساب</div>
+    <pre id="preview">لسه مفيش أصناف. اختار من فوق الأول.</pre>
+  </div>
+
+  <button class="send" id="sendBtn" type="button" disabled>ابعت الأوردر على واتساب</button>
+  <p class="send-note">الرسالة بتتفتح جاهزة على واتساب المحل، وانت بس بتدوس إرسال.</p>
+
+  <h2>بيانات المحل</h2>
+  <div class="shop">
+    <div class="row">
+      <span>
+        <span class="t">العنوان</span>
+        <span class="v">الموقف القديم خلف مسجد غنام، ناصية الشارع، شركة ريم للسياحة، رابع محل على إيدك اليمين</span>
+      </span>
+    </div>
+    <a class="row" href="https://maps.google.com/?q=31.065981,31.375603" target="_blank" rel="noopener">
+      <span>
+        <span class="t">لوكيشن الفرع الجديد</span>
+        <span class="v">افتح اللوكيشن على الخريطة</span>
+      </span>
+    </a>
+    <a class="row" href="tel:0502524653">
+      <span>
+        <span class="t">تليفون — مكالمات</span>
+        <span class="v num">0502524653</span>
+      </span>
+    </a>
+  </div>
+
+  <footer>الموافي — فسيخ ورنجة · المنصورة</footer>
+</main>
+
+<div class="bar">
+  <div class="inner">
+    <div>
+      <span class="sum" id="barSum">مفيش أصناف لسه</span>
+      <span class="total" id="barTotal">0 ج.م</span>
+    </div>
+    <button id="barBtn" type="button" disabled>كمّل الأوردر</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* أصناف المحل وأسعاره زي ما بعتها بالظبط */
+  var ITEMS = [
+    { id:'f4',  name:'4 فسخات كيلو',        unit:'كيلو', price:270 },
+    { id:'f3',  name:'3 فسخات كيلو',        unit:'كيلو', price:300 },
+    { id:'smt', name:'السمكتين كيلو',       unit:'كيلو', price:380 },
+    { id:'srd', name:'سردين كيلو',          unit:'كيلو', price:160 },
+    { id:'rn1', name:'رنجة مبطرخة',         unit:'',     price:190 },
+    { id:'rn2', name:'رنجة بطروخ ناعم',     unit:'',     price:160 },
+    { id:'anj', name:'انشوجا كيلو',         unit:'كيلو', price:160 },
+    { id:'fsh', name:'فسيخ مخلي ربع',       unit:'ربع',  price:150 },
+    { id:'btr', name:'بطارخ مرملة ربع',     unit:'ربع',  price:160 },
+    { id:'khl', name:'ام الخلول ربع',       unit:'ربع',  price:65  },
+    { id:'klj', name:'ام الخلول جمبو جمبو', unit:'',     price:95  }
+  ];
+
+  var WA_NUMBER = '201007074186'; /* 01007074186 — الرقم اللي عليه واتساب */
+
+  var cart = {};
+  var $ = function(id){ return document.getElementById(id); };
+
+  function money(n){ return n.toLocaleString('en-US') + ' ج.م'; }
+  function itemOf(id){
+    for(var i=0;i<ITEMS.length;i++){ if(ITEMS[i].id===id) return ITEMS[i]; }
+    return null;
+  }
+  function qtyOf(id){ return cart[id] || 0; }
+  function countOf(){ var n=0; for(var k in cart){ n += cart[k]; } return n; }
+  function totalOf(){ var t=0; for(var k in cart){ t += cart[k] * itemOf(k).price; } return t; }
+
+  /* بناء الأصناف */
+  var menu = $('menu');
+  ITEMS.forEach(function(it){
+    var card = document.createElement('div');
+    card.className = 'item';
+    card.setAttribute('data-id', it.id);
+
+    var name = document.createElement('div');
+    name.className = 'name';
+    name.appendChild(document.createTextNode(it.name));
+    if(it.unit){
+      var u = document.createElement('span');
+      u.className = 'unit';
+      u.textContent = it.unit;
+      name.appendChild(u);
+    }
+
+    var price = document.createElement('div');
+    price.className = 'price';
+    price.innerHTML = it.price.toLocaleString('en-US') + ' <small>ج.م</small>';
+
+    var stepper = document.createElement('div');
+    stepper.className = 'stepper';
+
+    var plus = document.createElement('button');
+    plus.type='button'; plus.className='qty-btn btn-plus'; plus.textContent='+';
+    plus.setAttribute('aria-label','زود ' + it.name);
+
+    var val = document.createElement('span');
+    val.className='qty-val'; val.textContent='0';
+
+    var minus = document.createElement('button');
+    minus.type='button'; minus.className='qty-btn btn-minus'; minus.textContent='−';
+    minus.setAttribute('aria-label','قلل ' + it.name);
+
+    var lt = document.createElement('span');
+    lt.className='line-total'; lt.textContent='';
+
+    plus.addEventListener('click', function(){ setQty(it.id, qtyOf(it.id)+1); });
+    minus.addEventListener('click', function(){ setQty(it.id, qtyOf(it.id)-1); });
+
+    stepper.appendChild(plus);
+    stepper.appendChild(val);
+    stepper.appendChild(minus);
+
+    card.appendChild(name);
+    card.appendChild(price);
+    card.appendChild(stepper);
+    card.appendChild(lt);
+    menu.appendChild(card);
+  });
+
+  function setQty(id, q){
+    if(q < 0) q = 0;
+    if(q > 99) q = 99;
+    if(q === 0){ delete cart[id]; } else { cart[id] = q; }
+    paint();
+  }
+
+  function paint(){
+    var cards = menu.querySelectorAll('.item');
+    for(var i=0;i<cards.length;i++){
+      var c = cards[i], id = c.getAttribute('data-id'), q = qtyOf(id), it = itemOf(id);
+      c.classList.toggle('has-qty', q > 0);
+      c.querySelector('.qty-val').textContent = q;
+      c.querySelector('.btn-minus').disabled = (q === 0);
+      c.querySelector('.btn-plus').disabled = (q >= 99);
+      c.querySelector('.line-total').textContent = q ? money(q * it.price) : '';
+    }
+    var count = countOf();
+    $('barTotal').textContent = money(totalOf());
+    $('barSum').textContent = count ? (count + ' وحدة في الأوردر') : 'مفيش أصناف لسه';
+    $('barBtn').disabled = (count === 0);
+    $('sendBtn').disabled = (count === 0);
+    $('preview').textContent = buildMessage() || 'لسه مفيش أصناف. اختار من فوق الأول.';
+  }
+
+  function clean(s){ return (s || '').replace(/\s+/g,' ').trim(); }
+
+  ['fName','fPhone','fAddr','fNote'].forEach(function(id){
+    $(id).addEventListener('input', function(){ $('preview').textContent = buildMessage(); });
+  });
+
+  /* نص الأوردر اللي بيروح على واتساب المحل */
+  function buildMessage(){
+    if(countOf() === 0) return '';
+    var lines = ['*أوردر جديد — الموافي*', '------------------------'];
+    ITEMS.forEach(function(it){
+      var q = qtyOf(it.id);
+      if(!q) return;
+      lines.push('• ' + q + ' × ' + it.name + ' = ' + (q * it.price).toLocaleString('en-US') + ' ج.م');
+    });
+    lines.push('------------------------');
+    lines.push('الإجمالي: ' + totalOf().toLocaleString('en-US') + ' ج.م');
+    lines.push('');
+    var nm = clean($('fName').value);
+    var ph = clean($('fPhone').value);
+    var ad = clean($('fAddr').value);
+    if(nm) lines.push('الاسم: ' + nm);
+    if(ph) lines.push('الموبايل: ' + ph);
+    if(ad) lines.push('العنوان: ' + ad);
+    var nt = clean($('fNote').value);
+    if(nt) lines.push('ملاحظات: ' + nt);
+    return lines.join('\n');
+  }
+
+  function showErr(msg){ var e=$('errBox'); e.textContent=msg; e.classList.add('show'); }
+  function clearErr(){ $('errBox').classList.remove('show'); }
+
+  function validate(){
+    clearErr();
+    if(countOf() === 0){ showErr('اختار صنف واحد على الأقل الأول.'); return false; }
+    if(clean($('fName').value).length < 2){ showErr('اكتب اسمك.'); $('fName').focus(); return false; }
+    var ph = clean($('fPhone').value).replace(/[\s\-()]/g,'');
+    if(!/^[0-9]{8,15}$/.test(ph)){ showErr('رقم الموبايل مش مظبوط.'); $('fPhone').focus(); return false; }
+    if(clean($('fAddr').value).length < 4){ showErr('اكتب العنوان، أو اكتب: استلام من الفرع.'); $('fAddr').focus(); return false; }
+    return true;
+  }
+
+  function send(){
+    if(!validate()) return;
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage());
+    window.open(url, '_blank');
+  }
+
+  $('sendBtn').addEventListener('click', send);
+
+  $('barBtn').addEventListener('click', function(){
+    var target = $('fName');
+    if(target.scrollIntoView) target.scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(function(){ try{ target.focus({preventScroll:true}); }catch(e){} }, 350);
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>

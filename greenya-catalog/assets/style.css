@@ -81,7 +81,7 @@ a { color: inherit; }
   background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
   background-size: 22px 22px; opacity: .5; pointer-events: none;
 }
-.hero-inner { position: relative; z-index: 1; padding: 62px 0 54px; }
+.hero-inner { position: relative; z-index: 1; padding-block: 62px 54px; }
 .eyebrow {
   display: inline-block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
   color: #bfe6cd; border: 1px solid rgba(191, 230, 205, .35); border-radius: 999px; padding: 5px 12px; margin-bottom: 18px;
@@ -242,7 +242,7 @@ section.alt .cal .prod { background: var(--paper); }
   }
   .lang-btn { order: 1; margin-inline-start: auto; }
   .nav { margin-inline-start: 0; }
-  .hero-inner { padding: 44px 0 40px; }
+  .hero-inner { padding-block: 44px 40px; }
   .brand-text > span { font-size: 14px; }
   .brand-text small { display: none; }
   .hero h1 { max-width: 100%; }

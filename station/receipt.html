@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إيصال استلام من المزارع — جرينيا (ديمو)</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .calc{display:grid;gap:10px;background:var(--green-3);border-radius:12px;padding:14px;margin-top:4px}
+  .calc .line{display:flex;justify-content:space-between;font-size:.95rem}
+  .calc .line b{font-variant-numeric:tabular-nums}
+  .calc .total{border-top:1px solid #c9d9c9;padding-top:10px;font-size:1.05rem;font-weight:800;color:var(--green)}
+  .receipt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+  .receipt h3{text-align:center;margin-bottom:2px}
+  .receipt .sub{text-align:center;font-size:.8rem;color:var(--muted);margin-bottom:14px}
+  .receipt table{font-size:.9rem}
+  .receipt .sign{display:flex;justify-content:space-between;margin-top:22px;font-size:.85rem;color:var(--muted)}
+  .saved{font-size:.88rem}
+  .saved div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  @media print{
+    @page{size:A5;margin:8mm}
+    body{background:#fff}
+    .no-print,.demo-strip,.site-head,footer{display:none !important}
+    .receipt{border:0;padding:0;margin:0}
+    section{padding:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip no-print">
+  <div class="wrap"><span><b>ديمو</b> — الأسعار والنسب هنا أمثلة، وبتتظبط على أسعار المحطة.</span></div>
+</div>
+
+<header class="site-head no-print">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">ج</span>
+      <span class="brand-txt"><strong>استلام من المزارع</strong><span>جرينيا — محطة تصدير</span></span>
+    </a>
+    <nav class="nav"><a href="index.html">صفحة المحطة</a><a href="labels.html">لصقات الشحن</a></nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head no-print">
+      <h2>استمارة الاستلام</h2>
+      <p>العربية بتدخل، تتوزن، الخصم بيتحسب لوحده، والإيصال بيتطبع للمزارع في ثانية. الحساب ده بيوفر الجدل اللي بيحصل على الميزان.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card no-print">
+        <form id="f">
+          <div class="row2">
+            <div>
+              <label for="farmer">اسم المزارع</label>
+              <input id="farmer" required placeholder="اسم المزارع">
+            </div>
+            <div>
+              <label for="truck">رقم العربية</label>
+              <input id="truck" placeholder="مثال: 1234 أ ب ج">
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="prod">الصنف</label>
+              <select id="prod">
+                <option>بطاطا سبونتا</option>
+                <option>بطاطا ديامانت</option>
+                <option>بطاطا حلوة</option>
+                <option>برتقال</option>
+                <option>يوسفي</option>
+              </select>
+            </div>
+            <div>
+              <label for="gross">الوزن القائم (كجم)</label>
+              <input id="gross" type="number" min="0" step="1" value="12000" required>
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="imp">نسبة الشوائب %</label>
+              <input id="imp" type="number" min="0" max="100" step="0.5" value="4">
+              <div class="field-note">تراب وحجر ومقاسات مرفوضة، حسب اتفاق المحطة.</div>
+            </div>
+            <div>
+              <label for="price">سعر الكيلو الصافي (جنيه)</label>
+              <input id="price" type="number" min="0" step="0.25" value="9.5">
+            </div>
+          </div>
+
+          <div class="calc">
+            <div class="line"><span>الوزن القائم</span><b id="c-gross">—</b></div>
+            <div class="line"><span>الخصم (شوائب)</span><b id="c-imp">—</b></div>
+            <div class="line"><span>الوزن الصافي</span><b id="c-net">—</b></div>
+            <div class="line total"><span>الإجمالي</span><b id="c-total">—</b></div>
+          </div>
+
+          <div class="actions-bar">
+            <button class="btn btn-main" type="submit">اطبع الإيصال</button>
+            <button class="btn btn-line" type="button" id="copy">انسخ ملخص واتساب</button>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <div class="receipt" id="rc">
+          <h3>إيصال استلام</h3>
+          <div class="sub">جرينيا — محطة تصدير • أبو المطامير، البحيرة</div>
+          <table>
+            <tr><th>رقم الإيصال</th><td id="r-no">—</td></tr>
+            <tr><th>التاريخ</th><td id="r-date">—</td></tr>
+            <tr><th>المزارع</th><td id="r-farmer">—</td></tr>
+            <tr><th>رقم العربية</th><td id="r-truck">—</td></tr>
+            <tr><th>الصنف</th><td id="r-prod">—</td></tr>
+            <tr><th>الوزن القائم</th><td id="r-gross">—</td></tr>
+            <tr><th>نسبة الشوائب</th><td id="r-imp">—</td></tr>
+            <tr><th>الوزن الصافي</th><td id="r-net">—</td></tr>
+            <tr><th>سعر الكيلو</th><td id="r-price">—</td></tr>
+            <tr><th>الإجمالي</th><td id="r-total">—</td></tr>
+          </table>
+          <div class="sign"><span>توقيع المزارع: ............</span><span>توقيع المحطة: ............</span></div>
+        </div>
+        <div class="card no-print" style="margin-top:16px">
+          <h3>آخر إيصالات النهاردة</h3>
+          <div class="saved" id="saved"><span class="hint">لسه مفيش إيصالات.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="no-print"><div class="wrap"><div class="hint" style="color:#9fb3a6">صفحة تجريبية من إعداد أحمد علي.</div></div></footer>
+
+<script>
+(function(){
+  var KEY = 'gy_receipts_v1';
+  var f = document.getElementById('f');
+  var ids = ['gross','imp','price','farmer','truck','prod'];
+  function g(id){ return document.getElementById(id).value; }
+  function n(id){ var v = parseFloat(g(id)); return isNaN(v) ? 0 : v; }
+  function fmt(x){ return x.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+
+  function calc(){
+    var gross = n('gross'), imp = n('imp'), price = n('price');
+    var cut = gross * imp / 100;
+    var net = Math.max(0, gross - cut);
+    var total = net * price;
+    document.getElementById('c-gross').textContent = fmt(gross) + ' كجم';
+    document.getElementById('c-imp').textContent = '− ' + fmt(cut) + ' كجم';
+    document.getElementById('c-net').textContent = fmt(net) + ' كجم';
+    document.getElementById('c-total').textContent = fmt(total) + ' جنيه';
+    return { gross: gross, imp: imp, cut: cut, net: net, price: price, total: total };
+  }
+
+  function stamp(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2) +
+           ' ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  }
+  function no(){
+    var d = new Date();
+    return 'R-' + String(d.getFullYear()).slice(2) + ('0'+(d.getMonth()+1)).slice(-2) + ('0'+d.getDate()).slice(-2) + '-' + String(Math.floor(Math.random()*900+100));
+  }
+
+  function fill(c, rec){
+    document.getElementById('r-no').textContent = rec.no;
+    document.getElementById('r-date').textContent = rec.date;
+    document.getElementById('r-farmer').textContent = rec.farmer || '—';
+    document.getElementById('r-truck').textContent = rec.truck || '—';
+    document.getElementById('r-prod').textContent = rec.prod;
+    document.getElementById('r-gross').textContent = fmt(c.gross) + ' كجم';
+    document.getElementById('r-imp').textContent = c.imp + ' %';
+    document.getElementById('r-net').textContent = fmt(c.net) + ' كجم';
+    document.getElementById('r-price').textContent = fmt(c.price) + ' جنيه';
+    document.getElementById('r-total').textContent = fmt(c.total) + ' جنيه';
+  }
+
+  function summary(rec, c){
+    return 'إيصال استلام — جرينيا\n' +
+      'رقم: ' + rec.no + '\n' +
+      'المزارع: ' + (rec.farmer || '-') + '\n' +
+      'الصنف: ' + rec.prod + '\n' +
+      'الوزن القائم: ' + fmt(c.gross) + ' كجم\n' +
+      'خصم شوائب: ' + c.imp + '%\n' +
+      'الوزن الصافي: ' + fmt(c.net) + ' كجم\n' +
+      'سعر الكيلو: ' + fmt(c.price) + ' جنيه\n' +
+      'الإجمالي: ' + fmt(c.total) + ' جنيه';
+  }
+
+  function renderSaved(){
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){}
+    var box = document.getElementById('saved');
+    if (!arr.length){ box.innerHTML = '<span class="hint">لسه مفيش إيصالات.</span>'; return; }
+    box.innerHTML = arr.map(function(r){
+      return '<div><span>' + r.no + ' — ' + (r.farmer || 'بدون اسم') + '</span><b>' + fmt(r.total) + ' جنيه</b></div>';
+    }).join('');
+  }
+
+  ids.forEach(function(id){ document.getElementById(id).addEventListener('input', calc); });
+  document.getElementById('prod').addEventListener('change', calc);
+
+  var last = null;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var c = calc();
+    var rec = { no: no(), date: stamp(), farmer: g('farmer'), truck: g('truck'), prod: g('prod'), total: c.total };
+    fill(c, rec);
+    last = { rec: rec, c: c };
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem(KEY)) || []; } catch(err){}
+    arr.unshift(rec); arr = arr.slice(0, 5);
+    localStorage.setItem(KEY, JSON.stringify(arr));
+    renderSaved();
+    setTimeout(function(){ window.print(); }, 120);
+  });
+
+  document.getElementById('copy').onclick = function(){
+    if (!last) return;
+    var t = summary(last.rec, last.c);
+    navigator.clipboard.writeText(t).then(function(){
+      var b = document.getElementById('copy');
+      b.textContent = 'اتنسخ';
+      setTimeout(function(){ b.textContent = 'انسخ ملخص واتساب'; }, 1800);
+    });
+  };
+
+  calc(); renderSaved();
+})();
+</script>
+</body>
+</html>

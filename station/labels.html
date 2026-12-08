@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لصقات الشحن — جرينيا (ديمو)</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .labels{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:660px){ .labels{grid-template-columns:1fr 1fr} }
+  .label{
+    border:2px solid var(--ink);border-radius:10px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff
+  }
+  .label .txt{flex:1 1 auto;min-width:0}
+  .label .ttl{font-size:.7rem;font-weight:800;color:var(--green);letter-spacing:.02em}
+  .label .code{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:2px 0 4px}
+  .label .meta{font-size:.8rem;color:var(--muted);line-height:1.6}
+  .label .qr{flex:0 0 80px;text-align:center}
+  .label .qr img{width:80px;height:80px;border:1px solid var(--line);border-radius:6px;padding:3px;background:#fff}
+  .label .qr span{display:block;font-size:.58rem;color:var(--muted);margin-top:2px}
+  @media print{
+    @page{size:A4;margin:10mm}
+    body{background:#fff}
+    .sheet{border:0;box-shadow:none;padding:0}
+    .labels{grid-template-columns:1fr 1fr;gap:5mm}
+    .label{break-inside:avoid;page-break-inside:avoid;padding:4mm;border-width:1px}
+    .label .qr img{width:28mm;height:28mm}
+    .label .qr{flex-basis:28mm}
+    .label .code{font-size:13pt}
+    .label .meta{font-size:8pt}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip no-print">
+  <div class="wrap"><span><b>ديمو</b> — اللصقات دي على شحنات تجريبية. امسح كود أي لصقة وهتلاقي صفحة الشحنة بكل مراحلها.</span></div>
+</div>
+
+<header class="site-head no-print">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">ج</span>
+      <span class="brand-txt"><strong>لصقات الشحن</strong><span>جرينيا — محطة تصدير</span></span>
+    </a>
+    <nav class="nav"><a href="index.html">صفحة المحطة</a><a href="cards.html">كروت المشرفين</a></nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head no-print">
+      <h2>لصقة على كل كرتونة</h2>
+      <p>كل شحنة بتاخد كود، والكود بيتطبع على اللصقة. المستورد أو المفتش بيمسحه فيشوف الشحنة من أول الاستلام لحد الشحن، من غير ما يسأل حد.</p>
+      <div class="actions-bar">
+        <button class="btn btn-main" onclick="window.print()">اطبع اللصقات</button>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="labels" id="labels"></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/lots.js"></script>
+<script>
+(function(){
+  var box = document.getElementById('labels');
+  Object.keys(LOTS).forEach(function(code){
+    var L = LOTS[code];
+    var d = document.createElement('div');
+    d.className = 'label';
+    d.innerHTML =
+      '<div class="txt">' +
+        '<div class="ttl">جرينيا — محطة تصدير</div>' +
+        '<div class="code">' + code + '</div>' +
+        '<div class="meta">' + L.product + ' — ' + L.grade + '<br>' +
+          'الحجم: ' + L.size + ' • التعبئة: ' + L.cartons + ' كرتونة<br>' +
+          'الصافي: ' + L.net + ' • ' + L.temp + '</div>' +
+      '</div>' +
+      '<div class="qr">' +
+        '<img src="assets/qr/lot-' + code + '.svg" alt="كود QR للشحنة ' + code + '">' +
+        '<span>امسح لتتبع الشحنة</span>' +
+      '</div>';
+    box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

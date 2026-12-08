@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كارت مشرف — جرينيا</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .profile{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .profile-top{background:var(--green);color:#fff;padding:18px;display:flex;gap:14px;align-items:center}
+  .profile-top .av{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:0 0 auto}
+  .profile-top h1{font-size:1.2rem;margin:0}
+  .profile-top span{display:block;font-size:.85rem;color:#cfe0d4}
+  .profile-body{padding:18px}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .kv:last-child{border-bottom:0}
+  .kv b{color:var(--muted);font-weight:600}
+  .status{display:flex;gap:10px;align-items:center;background:var(--green-3);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:.95rem}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--green-2);flex:0 0 auto}
+  .dot.off{background:#a33}
+  .log{font-size:.9rem}
+  .log div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .big-clock{font-variant-numeric:tabular-nums;font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="demo-strip">
+  <div class="wrap"><span><b>ديمو</b> — الصفحة دي بتفتح من كود QR. الحضور بيتسجل على المتصفح نفسه للتجربة.</span></div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">ج</span>
+      <span class="brand-txt"><strong>جرينيا</strong><span>محطة تصدير — أبو المطامير</span></span>
+    </a>
+    <nav class="nav"><a href="attendance.html">لوحة الحضور</a><a href="cards.html">كل الكروت</a></nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap" id="app"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="hint" style="color:#9fb3a6">صفحة تجريبية من إعداد أحمد علي. الأسماء هنا تجريبية.</div>
+  </div>
+</footer>
+
+<script src="assets/staff.js"></script>
+<script>
+(function(){
+  var KEY = 'gy_att_v1';
+  var app = document.getElementById('app');
+
+  function todayKey(d){
+    d = d || new Date();
+    var m = ('0' + (d.getMonth() + 1)).slice(-2), day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+  function save(o){ localStorage.setItem(KEY, JSON.stringify(o)); }
+  function hhmm(d){
+    d = d || new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  var MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function pretty(k){ var p = k.split('-'); return (+p[2]) + ' ' + MON[+p[1] - 1]; }
+  function ar(t){
+    if(!t) return '—';
+    var p = t.split(':'), h = +p[0];
+    var suf = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ':' + p[1] + ' ' + suf;
+  }
+
+  var id = +(new URLSearchParams(location.search).get('emp') || 1);
+  var s = STAFF.filter(function(x){ return x.id === id; })[0] || STAFF[0];
+
+  function render(){
+    var db = load(), day = todayKey(), rec = (db[day] && db[day][s.id]) || {};
+    var state = rec.in ? (rec.out ? 'خلص شيفت' : 'حاضر') : 'لسه مسجّلش';
+    var btnIn  = rec.in  ? 'disabled' : '';
+    var btnOut = (rec.in && !rec.out) ? '' : 'disabled';
+
+    var week = '';
+    for (var i = 0; i < 7; i++){
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var k = todayKey(d), r = (db[k] && db[k][s.id]) || {};
+      week += '<div><span>' + pretty(k) + '</span><span class="big-clock">' +
+              (r.in ? ar(r.in) + ' → ' + (r.out ? ar(r.out) : '…') : 'مفيش تسجيل') + '</span></div>';
+    }
+
+    app.innerHTML =
+      '<div class="profile">' +
+        '<div class="profile-top">' +
+          '<div class="av">' + s.code.slice(-3) + '</div>' +
+          '<div><h1>' + s.name + '</h1><span>' + s.role + '</span></div>' +
+        '</div>' +
+        '<div class="profile-body">' +
+          '<div class="kv"><b>الكود</b><span>' + s.code + '</span></div>' +
+          '<div class="kv"><b>المحطة</b><span>جرينيا — أبو المطامير</span></div>' +
+          '<div class="kv"><b>تاريخ اليوم</b><span>' + pretty(day) + '</span></div>' +
+          '<div class="status"><span class="dot ' + (rec.in ? '' : 'off') + '"></span>' +
+            '<span>الحالة: <b>' + state + '</b>' + (rec.in ? ' — دخل ' + ar(rec.in) : '') + (rec.out ? ' وخرج ' + ar(rec.out) : '') + '</span>' +
+          '</div>' +
+          '<div class="actions-bar">' +
+            '<button class="btn btn-main" id="in" ' + btnIn + '>سجّل حضور</button>' +
+            '<button class="btn btn-line" id="out" ' + btnOut + '>سجّل انصراف</button>' +
+          '</div>' +
+          '<h3 style="margin-top:22px">آخر ٧ أيام</h3>' +
+          '<div class="log">' + week + '</div>' +
+          '<p class="hint" style="margin-top:16px">التسجيل هنا بيتخزن على المتصفح ده لوحده للتجربة. لو المحطة عندها سيستم، نفس الزرار بيبعت التسجيل للسيستم بدل ما يتخزن هنا.</p>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('in').onclick = function(){
+      var db2 = load(); db2[day] = db2[day] || {};
+      db2[day][s.id] = { in: hhmm() }; save(db2); render();
+    };
+    document.getElementById('out').onclick = function(){
+      var db2 = load(); db2[day] = db2[day] || {};
+      db2[day][s.id] = db2[day][s.id] || { in: hhmm() };
+      db2[day][s.id].out = hhmm(); save(db2); render();
+    };
+  }
+  render();
+})();
+</script>
+</body>
+</html>

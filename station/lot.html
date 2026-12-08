@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تتبّع الشحنة — جرينيا</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .lot-head{background:var(--green);color:#fff;border-radius:16px;padding:18px;margin-bottom:16px}
+  .lot-head .k{font-size:.8rem;color:#cfe0d4}
+  .lot-head .code{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+  .lot-head .p{font-size:1rem;margin-top:4px}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{position:relative;padding:0 34px 20px 0;border-inline-start:2px solid var(--line);margin-inline-start:12px}
+  .timeline li:last-child{border-inline-start-color:transparent;padding-bottom:0}
+  .timeline .dot{position:absolute;inset-inline-start:-9px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+  .timeline li.ok .dot{background:var(--green-2);border-color:var(--green-2)}
+  .timeline b{display:block;font-size:.98rem}
+  .timeline span{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="demo-strip">
+  <div class="wrap"><span><b>ديمو</b> — دي صفحة شحنة تجريبية بتفتح من كود QR على اللصقة.</span></div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">ج</span>
+      <span class="brand-txt"><strong>تتبّع الشحنة</strong><span>جرينيا — محطة تصدير</span></span>
+    </a>
+    <nav class="nav"><a href="labels.html">لصقات الشحن</a><a href="index.html">صفحة المحطة</a></nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap" id="app"></div>
+</section>
+
+<footer><div class="wrap"><div class="hint" style="color:#9fb3a6">صفحة تجريبية من إعداد أحمد علي. بيانات الشحنة هنا أمثلة.</div></div></footer>
+
+<script src="assets/lots.js"></script>
+<script>
+(function(){
+  var code = new URLSearchParams(location.search).get('lot') || 'GY-26-0412';
+  var L = LOTS[code];
+  var app = document.getElementById('app');
+
+  if (!L){
+    app.innerHTML = '<div class="card"><h2>الشحنة مش موجودة</h2><p>الكود اللي في اللينك (' + code + ') مش مسجل. جرّب واحد من اللصقات في صفحة <a href="labels.html">لصقات الشحن</a>.</p></div>';
+    return;
+  }
+
+  var tl = L.stages.map(function(s){
+    return '<li class="' + (s.ok ? 'ok' : '') + '"><span class="dot"></span><b>' + s.k + '</b><span>' + s.t + '</span></li>';
+  }).join('');
+
+  app.innerHTML =
+    '<div class="lot-head">' +
+      '<div class="k">كود الشحنة</div>' +
+      '<div class="code">' + code + '</div>' +
+      '<div class="p">' + L.product + ' — ' + L.grade + '</div>' +
+    '</div>' +
+    '<div class="card" style="margin-bottom:16px">' +
+      '<table>' +
+        '<tr><th>الصنف</th><td>' + L.product + '</td></tr>' +
+        '<tr><th>الحجم</th><td>' + L.size + '</td></tr>' +
+        '<tr><th>المزرعة</th><td>' + L.farm + '</td></tr>' +
+        '<tr><th>تاريخ الحصاد</th><td>' + L.harvest + '</td></tr>' +
+        '<tr><th>تاريخ التعبئة</th><td>' + L.packed + '</td></tr>' +
+        '<tr><th>عدد الكراتين</th><td>' + L.cartons + '</td></tr>' +
+        '<tr><th>الوزن الصافي</th><td>' + L.net + '</td></tr>' +
+        '<tr><th>حرارة التخزين</th><td>' + L.temp + '</td></tr>' +
+        '<tr><th>الوجهة</th><td>' + L.dest + '</td></tr>' +
+      '</table>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h3>مراحل الشحنة</h3>' +
+      '<ul class="timeline" style="margin-top:14px">' + tl + '</ul>' +
+      '<p class="hint" style="margin-top:14px">كل مرحلة بتتسجل بمشرفها ووقتها. اللي مش متسجل بيبان مفتوح، مش بيتخمّن.</p>' +
+    '</div>';
+})();
+</script>
+</body>
+</html>

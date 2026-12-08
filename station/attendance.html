@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حضور المشرفين اليوم — جرينيا (ديمو)</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .stat-row{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--green)}
+  .stat span{font-size:.8rem;color:var(--muted)}
+  .tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;box-shadow:var(--shadow)}
+  .pill{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:999px;font-weight:700}
+  .pill.on{background:var(--green-3);color:var(--green)}
+  .pill.done{background:#e9eef6;color:#2c4a6e}
+  .pill.off{background:#f7e6e6;color:var(--red)}
+  td,th{white-space:nowrap}
+  .name-cell{font-weight:700}
+  @media(max-width:560px){
+    .hide-sm{display:none}
+    th,td{padding:8px 6px;font-size:.85rem}
+    .stat b{font-size:1.25rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip">
+  <div class="wrap"><span><b>ديمو</b> — الحضور هنا بيتجمع من التسجيل اللي على المتصفح. امسح كود أي كارت الأول وشوف الصف بيتغير.</span></div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">ج</span>
+      <span class="brand-txt"><strong>لوحة الحضور</strong><span>جرينيا — محطة تصدير</span></span>
+    </a>
+    <nav class="nav"><a href="cards.html">كروت المشرفين</a><a href="index.html">صفحة المحطة</a></nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>حضور المشرفين — <span id="day"></span></h2>
+      <p>شاشة واحدة لمدير المحطة: مين موجود دلوقتي، مين خلّص، ومين لسه مجاش.</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><b id="s-in">0</b><span>حاضر</span></div>
+      <div class="stat"><b id="s-out">0</b><span>خلص شيفت</span></div>
+      <div class="stat"><b id="s-no">0</b><span>لسه مجاش</span></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>المشرف</th><th class="hide-sm">الوظيفة</th><th class="hide-sm">الكود</th><th>دخل</th><th>خرج</th><th>الحالة</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="actions-bar">
+      <button class="btn btn-line btn-sm" id="csv">نزّل اليوم كـ CSV</button>
+      <button class="btn btn-line btn-sm" id="reset">صفّر بيانات اليوم</button>
+    </div>
+    <p class="hint" style="margin-top:12px">الـ CSV بيفتح في إكسل. في النظام الحقيقي نفس الشاشة بتقرا من سيستم المحطة، مش من المتصفح.</p>
+  </div>
+</section>
+
+<script src="assets/staff.js"></script>
+<script>
+(function(){
+  var KEY = 'gy_att_v1';
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+  function todayKey(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+  function ar(t){
+    if(!t) return '—';
+    var p = t.split(':'), h = +p[0], suf = h < 12 ? 'ص' : 'م', h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ':' + p[1] + ' ' + suf;
+  }
+  var day = todayKey();
+  var MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var dp = day.split('-');
+  document.getElementById('day').textContent = (+dp[2]) + ' ' + MON[+dp[1] - 1] + ' ' + dp[0];
+
+  function render(){
+    var db = load(), recs = db[day] || {}, cIn = 0, cOut = 0, cNo = 0, html = '';
+    STAFF.forEach(function(s){
+      var r = recs[s.id] || {};
+      if (r.in && !r.out) cIn++; else if (r.in && r.out) cOut++; else cNo++;
+      var st = r.in ? (r.out ? '<span class="pill done">خلص شيفت</span>' : '<span class="pill on">حاضر</span>') : '<span class="pill off">لسه مجاش</span>';
+      html += '<tr><td class="name-cell">' + s.name + '</td><td class="hide-sm">' + s.role + '</td><td class="hide-sm num">' + s.code + '</td><td>' + ar(r.in) + '</td><td>' + ar(r.out) + '</td><td>' + st + '</td></tr>';
+    });
+    document.getElementById('rows').innerHTML = html;
+    document.getElementById('s-in').textContent = cIn;
+    document.getElementById('s-out').textContent = cOut;
+    document.getElementById('s-no').textContent = cNo;
+  }
+
+  document.getElementById('csv').onclick = function(){
+    var db = load(), recs = db[day] || {};
+    var rows = [['الكود','الاسم','الوظيفة','دخل','خرج']];
+    STAFF.forEach(function(s){ var r = recs[s.id] || {}; rows.push([s.code, s.name, s.role, r.in || '', r.out || '']); });
+    var csv = '\uFEFF' + rows.map(function(r){ return r.join(','); }).join('\n');
+    var a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = 'attendance-' + day + '.csv';
+    a.click();
+  };
+
+  document.getElementById('reset').onclick = function(){
+    var db = load(); delete db[day]; localStorage.setItem(KEY, JSON.stringify(db)); render();
+  };
+
+  render();
+  window.addEventListener('focus', render);
+})();
+</script>
+</body>
+</html>

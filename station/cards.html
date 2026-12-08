@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كروت المشرفين — جرينيا (ديمو)</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .cards-grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:660px){ .cards-grid{grid-template-columns:1fr 1fr} }
+  .id-card{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;
+    display:flex;gap:12px;align-items:center;position:relative;overflow:hidden
+  }
+  .id-card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--green)}
+  .id-card .who{flex:1 1 auto;min-width:0;padding-inline-start:6px}
+  .id-card .st{font-size:.7rem;color:var(--green);font-weight:800;letter-spacing:.02em}
+  .id-card .nm{font-size:1.02rem;font-weight:800;line-height:1.4;margin-top:2px}
+  .id-card .rl{font-size:.82rem;color:var(--muted);line-height:1.5}
+  .id-card .cd{font-size:.76rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .id-card .qr{flex:0 0 84px;text-align:center}
+  .id-card .qr img{width:84px;height:84px;border:1px solid var(--line);border-radius:8px;padding:3px;background:#fff}
+  .id-card .qr span{display:block;font-size:.6rem;color:var(--muted);margin-top:3px;line-height:1.3}
+  @media print{
+    @page{size:A4;margin:10mm}
+    body{background:#fff}
+    .sheet{border:0;box-shadow:none;padding:0}
+    .cards-grid{grid-template-columns:1fr 1fr;gap:5mm}
+    .id-card{break-inside:avoid;page-break-inside:avoid;border:1px solid #999;border-radius:4mm;padding:4mm}
+    .id-card .qr img{width:26mm;height:26mm}
+    .id-card .qr{flex-basis:26mm}
+    .id-card .nm{font-size:11pt}
+    .id-card .rl{font-size:8pt}
+    .id-card .st{font-size:7pt}
+    .id-card .cd{font-size:7pt}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip no-print">
+  <div class="wrap"><span><b>ديمو</b> — الأسماء هنا تجريبية. اطبع الورقة، امسح كود أي كارت بكاميرا الموبايل، وهتلاقي صفحة المشرف بتفتح.</span></div>
+</div>
+
+<header class="site-head no-print">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">ج</span>
+      <span class="brand-txt"><strong>كروت المشرفين</strong><span>جرينيا — محطة تصدير</span></span>
+    </a>
+    <nav class="nav">
+      <a href="attendance.html">لوحة الحضور</a>
+      <a href="index.html">صفحة المحطة</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head no-print">
+      <h2>ورقة كروت المشرفين</h2>
+      <p>ستة كروت على ورقة A4. كل كارت فيه اسم المشرف ووظيفته وكود، وكود QR بيفتح صفحته. اطبعها من الزرار اللي تحت.</p>
+      <div class="actions-bar">
+        <button class="btn btn-main" onclick="window.print()">اطبع الورقة</button>
+        <a class="btn btn-line" href="attendance.html">لوحة حضور اليوم</a>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="cards-grid" id="grid"></div>
+    </div>
+
+    <p class="hint no-print" style="margin-top:14px">الكارت مطبوع على ورق عادي بيمشي، ولو المحطة عايزة كروت بلاستيك بيتغير حجم الكارت في سطر واحد في الـ CSS.</p>
+  </div>
+</section>
+
+<script src="assets/staff.js"></script>
+<script>
+(function(){
+  var grid = document.getElementById('grid');
+  STAFF.forEach(function(s){
+    var d = document.createElement('div');
+    d.className = 'id-card';
+    d.innerHTML =
+      '<div class="who">' +
+        '<div class="st">محطة جرينيا — تصدير</div>' +
+        '<div class="nm">' + s.name + '</div>' +
+        '<div class="rl">' + s.role + '</div>' +
+        '<div class="cd">' + s.code + '</div>' +
+      '</div>' +
+      '<div class="qr">' +
+        '<img src="assets/qr/emp' + s.id + '.svg" alt="كود QR للمشرف ' + s.code + '">' +
+        '<span>امسح لتسجيل الحضور</span>' +
+      '</div>';
+    grid.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
